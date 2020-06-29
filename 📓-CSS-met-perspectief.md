@@ -288,3 +288,67 @@ function rotateCarousel(){
     'rotateY' + '(' + angle + 'deg)';
 }
 ```
+
+De laatste stap is om de gebruiker de mogelijkheid te geven om extra cellen toe te voegen.
+ik heb van degrees, numberOfCells en radius een global variabel gemaakt (dit is niet best practise)
+
+Ik heb een nieuwe functie genaamde changeCells. 
+Deze functie kijkt hoevel cellen er zijn en wat momenteel de waarde is van de slider.
+De functie gaat vervolgends de graden, radius en de zichtbaarheid van de cellen weergeven.
+
+```javascript
+let selectedCell = 0;
+let radius;
+let degreeStep;
+let numberOfCells;
+const carousel = document.querySelector(".carousel");
+let cells = carousel.querySelectorAll('.cell');
+const slider = document.querySelector(".slider");
+
+function rotateCarousel() {
+  let angle = degreeStep * selectedCell * -1;
+  carousel.style.transform =
+    "translateZ(" + -radius + "px) " + "rotateY" + "(" + angle + "deg)";
+}
+
+function changeCells() {
+  numberOfCells = slider.value;
+  degreeStep = 360 / numberOfCells;
+  radius = Math.round( (220 / 2) / Math.tan(Math.PI / numberOfCells));
+  for (var i = 0; i < cells.length; i++) {
+    var cell = cells[i];
+    console.log(cell)
+    if (i < numberOfCells) {
+      // visible cell
+      cell.style.opacity = 1;
+      let cellAngle = degreeStep * i;
+      cell.style.transform =
+        "rotateY" + "(" + cellAngle + "deg) translateZ(" + radius + "px)";
+    } else {
+      // hidden cell
+      cell.style.opacity = 0;
+      cell.style.transform = "none";
+    }
+  }
+    rotateCarousel();
+}
+
+document.querySelector(".prev").addEventListener("click", function () {
+  selectedCell--;
+  rotateCarousel();
+});
+
+document.querySelector(".next").addEventListener("click", function () {
+  selectedCell++;
+  rotateCarousel();
+});
+
+slider.addEventListener("change", changeCells);
+
+changeCells();
+
+```
+
+Bekijk de [codepen](https://codepen.io/ramon96/pen/yLezzZK) om het eindresultaat te zien!
+Speel met de perspective waarde om werkelijk te zien wat het nou precies doet.
+Ik heb onwijs veel geleerd en het was me een leuk avondtuur.
