@@ -1,10 +1,8 @@
 Tijdens de workshop van Sanne liet hij hoe je met perspectief diepte kon krijgen. 
 Hij zei dat hij er niet al te diep op in ging, dus.... Dan kan ik er lekker onderzoek naar doen :)
 
-
-Een manier waarop ik iets het beste leer te begrijpen is door het gewoon te doen, dus ik zet meteen een [codepen](https://codepen.io/pen/) op waar ik lekker in kan klooien. 
-
 ## De Kubus
+Een manier waarop ik iets het beste leer te begrijpen is door het gewoon te doen, dus ik zet meteen een [codepen](https://codepen.io/pen/) op waar ik lekker in kan klooien. 
 
 Laat ik heel simpel beginnen door een kubus te maken. 
 
