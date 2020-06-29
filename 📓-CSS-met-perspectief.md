@@ -7,7 +7,7 @@ Een manier waarop ik iets het beste leer te begrijpen is door het gewoon te doen
 Laat ik heel simpel beginnen door een kubus te maken. 
 
 Een kubus heeft kanten.
-Voorkant, zeikant achterkant bovekant etc.
+Voorkant, zijkant achterkant bovenkant etc.
 
 Dus daar begin ik mee in html.
 
@@ -77,7 +77,7 @@ Nu zet onze kubus er zo uit:
 ![begin kubus](https://github.com/Ramon96/weekly-nerd-1920/blob/master/docs/img/beginning%20cube.png?raw=true)
 
 Het lijkt net alsof er nog niks is gebeurd..
-Dit komt omdat ze zeikanten zo recht staan dat ze haast onzichtbaar zijn.
+Dit komt omdat de zijkanten zo recht staan dat ze haast onzichtbaar zijn.
 maar als we de hoeken een diepte geven met translatez(100px), dan krijgen we al diepte te zien.
 
 ![kubus met translateZ](https://github.com/Ramon96/weekly-nerd-1920/blob/master/docs/img/cube%20with%20translatez.png?raw=true)
@@ -90,7 +90,7 @@ Als ik de waarde lager zeg, dan lijkt de kubus veel dieper te worden.
 ![meer perspectief](https://github.com/Ramon96/weekly-nerd-1920/blob/master/docs/img/more%20perspective.png?raw=true)
 
 Ook de diepte moet kloppen.
-Zet ik de waardes te hoog, dan vertrekken mijn zeikanten, zet ik ze te laag dan schuift alles in elkaar.
+Zet ik de waardes te hoog, dan vertrekken mijn zijkanten, zet ik ze te laag dan schuift alles in elkaar.
 
 ![meer translateZ](https://github.com/Ramon96/weekly-nerd-1920/blob/master/docs/img/more%20translatez.png?raw=true)
 ![minder translateZ](https://github.com/Ramon96/weekly-nerd-1920/blob/master/docs/img/less%20translatez.png?raw=true)
@@ -99,7 +99,7 @@ Nu kunnen we met javascript de kubus naar een kant laten draaien.
 
 Nu is het tijd voor wat javascript.
 
-Eerst defineren we in de css hoe de kubus gedraaid moet zijn als die kant actief is. 
+Eerst definieer ik in de css hoe de kubus gedraaid moet zijn als die kant actief is. 
 
 ```css
 .cube.show-front  { transform: translateZ(-100px) rotateY(   0deg); }
@@ -122,7 +122,7 @@ Vervolgens hebben we knoppen nodig waar we op kunnen drukken
 </form>
 ```
 
-ook willen we een transform transition op de kubus zetten, zodat hij smooth animeerd.
+ook willen we een transform transition op de kubus zetten, zodat hij smooth animeert.
 
 In de javascript doen we eigenlijk niet heel erg veel.
 We kijken welke kant er `checked` is (standaard 1) en voegen aan de kubus de class. show-`value van de selected radio button`
@@ -152,7 +152,7 @@ radioGroup.addEventListener( 'change', changeSide );
 ## De carousel van Sanne
 Toevallig heeft de man die het voorbeeldje hierboven heeft geschreven ook een uitleg over de carousel van Sanne (Hier word ik heel blij van, hoe goed Sanne ook zijn best gedaan had om zijn process uit te leggen was het mij nog niet helemaal duidelijk, al doende leert men).
 
-Ik moet Sanne credit geven hoe hij zoveel mogelijk controle probeerd te hebben over zijn werk.
+Ik moet Sanne credit geven hoe hij zoveel mogelijk controle probeert te hebben over zijn werk.
 Sanne die zet graag zoveel mogelijk waardes in variabelen, zodat hij met deze waardes kan spelen. Super slim, vooral als je met CSS aan het klooien bent.
 
 Goed, voor de carousel heb ik het volgende voorbeeld gebruikt.
@@ -210,7 +210,7 @@ En de cellen stylen.
 
 Nu moet ik de cellen draaien.
 Dit is best makkelijk.
-Een circle is 360 graden. 
+Een cirkel is 360 graden. 
 we hebben momenteel 4 cellen.
 Dus 360 / 4 is 90.
 Elke cel moet dus met 90 graden gedraaid worden.
@@ -252,4 +252,39 @@ console.log(r)
 
 Dat begint al ergens op te lijken!
 
+### Draaien van de carousel
 
+Ik heb 2 knoppen toegevoegd 
+```html
+<button class="prev">Previous</button>
+<button class="next">Next</button>
+```
+
+in de javascript heb ik een event listener toegevoegd die luistert naar deze knoppen en houdt ik bij welke cel er actief is.
+
+```javascript
+document.querySelector('.prev').addEventListener('click', function(){
+  selectedCell--;
+  rotateCarousel();
+})
+
+document.querySelector('.next').addEventListener('click', function(){
+  selectedCell++;
+  rotateCarousel();
+})
+```
+
+De functie die de carousel laat draaien, doet het zelfde als we al in de css doen
+Hij berekend hoe de cellen gedraaid moeten zijn, en berekend de radius. vervolgens draait hij de carousel op basis van de waardes.
+
+```javascript
+function rotateCarousel(){
+  let numberOfCells = document.querySelectorAll('.cell').length;
+  let degreeStep = 360 / numberOfCells;
+  let radius = Math.round( ( 220 / 2) / Math.tan( Math.PI / numberOfCells ));
+ 
+  let angle = degreeStep * selectedCell * -1;
+    carousel.style.transform = 'translateZ(' + -radius + 'px) ' + 
+    'rotateY' + '(' + angle + 'deg)';
+}
+```
