@@ -150,3 +150,106 @@ radioGroup.addEventListener( 'change', changeSide );
 ```
 
 ## De carousel van Sanne
+Toevallig heeft de man die het voorbeeldje hierboven heeft geschreven ook een uitleg over de carousel van Sanne (Hier word ik heel blij van, hoe goed Sanne ook zijn best gedaan had om zijn process uit te leggen was het mij nog niet helemaal duidelijk, al doende leert men).
+
+Ik moet Sanne credit geven hoe hij zoveel mogelijk controle probeerd te hebben over zijn werk.
+Sanne die zet graag zoveel mogelijk waardes in variabelen, zodat hij met deze waardes kan spelen. Super slim, vooral als je met CSS aan het klooien bent.
+
+Goed, voor de carousel heb ik het volgende voorbeeld gebruikt.
+[Carousel](https://3dtransforms.desandro.com/carousel)
+
+We beginnen weer met wat html
+De html moet het volgende bevatten:
+* point of view 
+* Carousel container
+* Carousel cellen.
+
+```html
+<div class="pov">
+  <div class="carousel">
+    <div class="cell">1</div>
+    <div class="cell">2</div>
+    <div class="cell">3</div>
+    <div class="cell">4</div>
+  </div>
+</div>
+```
+
+Done.
+
+Het volgende wat ik wil doen is net als de kubus een perspectief opzetten. 
+En de cellen stylen.
+
+```css
+.pov{
+/* width is cell width + gap   */
+  width: 220px; 
+/* zelfde geld voor de height   */
+  height: 220px;
+  perspective: 1000px;
+  position: relative;
+}
+
+.carousel{
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  transform-style: preserve-3d;
+}
+
+.cell{
+  width: 200px;
+  height: 200px;
+  position: absolute;
+/*  Dit geeft elke cel 20px gab 10+10=20  */
+  left: 10px;
+  top: 10px;
+}
+
+```
+
+Nu moet ik de cellen draaien.
+Dit is best makkelijk.
+Een circle is 360 graden. 
+we hebben momenteel 4 cellen.
+Dus 360 / 4 is 90.
+Elke cel moet dus met 90 graden gedraaid worden.
+
+```css
+.cell:nth-child(1){
+  transform: rotateY(  0deg);
+  background: rgba(255, 0, 0, 0.5)
+}
+
+
+.cell:nth-child(2){
+  transform: rotateY(  90deg);
+    background: rgba(0, 255, 0, 0.5)
+}
+
+
+.cell:nth-child(3){
+  transform: rotateY(  180deg);
+    background: rgba(0, 0, 255, 0.5)
+}
+
+
+.cell:nth-child(4){
+  transform: rotateY(  270deg);
+  background: rgba(255, 255, 0, 0.5)
+}
+```
+
+Omdat een carousel rond moet zijn, moeten we uitrekenen wat de afstand zou zijn van elke cel naar het midden punt.
+Daar kunnen we tanges voor gebruiken.
+
+![wat we moeten bereken](https://3dtransforms.desandro.com/img/diagram.png)
+
+Ik ben niet goed in wiskunde, maar gelukkig is javascript dat wel.
+var r = Math.round( ( 220 / 2 ) /  Math.tan( Math.PI / 4 ) );
+
+console.log(r)
+
+Dat begint al ergens op te lijken!
+
+
