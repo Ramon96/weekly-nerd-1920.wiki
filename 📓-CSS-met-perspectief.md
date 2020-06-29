@@ -252,6 +252,8 @@ console.log(r)
 
 Dat begint al ergens op te lijken!
 
+![carousel](https://github.com/Ramon96/weekly-nerd-1920/blob/master/docs/img/carousel.png?raw=true)
+
 ### Draaien van de carousel
 
 Ik heb 2 knoppen toegevoegd 
@@ -349,6 +351,14 @@ changeCells();
 
 ```
 
+![carousel in action](https://github.com/Ramon96/weekly-nerd-1920/blob/master/docs/img/carousel.gif?raw=true)
+
 Bekijk de [codepen](https://codepen.io/ramon96/pen/yLezzZK) om het eindresultaat te zien!
 Speel met de perspective waarde om werkelijk te zien wat het nou precies doet.
 Ik heb onwijs veel geleerd en het was me een leuk avondtuur.
+
+Behulpzame bronnen:
+[Maken van een kubus](https://3dtransforms.desandro.com/cube)
+[Carousel uitleg](https://3dtransforms.desandro.com/carousel)
+[css tricks](https://css-tricks.com/almanac/properties/p/perspective/)
+[mdn](https://developer.mozilla.org/en-US/docs/Web/CSS/transform-function/perspective)
