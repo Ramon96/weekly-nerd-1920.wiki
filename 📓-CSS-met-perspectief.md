@@ -74,17 +74,26 @@ Wat ik hier uit heb gehaald is dat ik me nu bezig moet houden met het opbouwen v
 
 Nu zet onze kubus er zo uit:
 
+![begin kubus](https://github.com/Ramon96/weekly-nerd-1920/blob/master/docs/img/beginning%20cube.png?raw=true)
 
 Het lijkt net alsof er nog niks is gebeurd..
 Dit komt omdat ze zeikanten zo recht staan dat ze haast onzichtbaar zijn.
-maar als we de hoeken een diepte geven met translatez(100), dan krijgen we al diepte te zien.
+maar als we de hoeken een diepte geven met translatez(100px), dan krijgen we al diepte te zien.
+
+![kubus met translateZ](https://github.com/Ramon96/weekly-nerd-1920/blob/master/docs/img/cube%20with%20translatez.png?raw=true)
 
 Nu lijkt het me een goeie om eens met de waardes te spelen om te zien wat er gebeurd.
 Ik merk dat als het waarde van de perspectief hoger zet, dat de kubus minder diep lijkt.
 Als ik de waarde lager zeg, dan lijkt de kubus veel dieper te worden.
 
+![minder perspectief](https://github.com/Ramon96/weekly-nerd-1920/blob/master/docs/img/less%20perspective.png?raw=true)
+![meer perspectief](https://github.com/Ramon96/weekly-nerd-1920/blob/master/docs/img/more%20perspective.png?raw=true)
+
 Ook de diepte moet kloppen.
 Zet ik de waardes te hoog, dan vertrekken mijn zeikanten, zet ik ze te laag dan schuift alles in elkaar.
+
+![meer translateZ](https://github.com/Ramon96/weekly-nerd-1920/blob/master/docs/img/more%20translatez.png?raw=true)
+![minder translateZ](https://github.com/Ramon96/weekly-nerd-1920/blob/master/docs/img/less%20translatez.png?raw=true)
 
 Nu kunnen we met javascript de kubus naar een kant laten draaien.
 
