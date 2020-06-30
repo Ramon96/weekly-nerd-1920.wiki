@@ -105,18 +105,31 @@ En boem nu staat je nieuwe branch online.
 Als je de branch van je team mate binnen wilt halen doe ik altijd het volgende.
 
 Ik begin met `git fetch`
-Dan krijg ik de naam te zien van de nieuwe branch.
-vervolgends doe ik\
+Dan krijg ik de naam te zien van de nieuwe branch.\
+vervolgens doe ik\
 `git checkout -b <de naam van je teammates branch>`\
 om een nieuwe branch aan te maken (deze hebben nog niet het werk van je teammate)
 en vervolgens doe ik `git pull` om het werk van me teammate binnen te halen.
 
+Wanneer je klaar bent met het werken van je feature dan kan je je werk met de volgende commando's samen voegen in het werk.
 
+1. je gaat naar de gewenste branch bijvoorbeeld 'Dev'.\
+`git checkout dev`
+
+2. Je merged deze branch met jou branch.\
+`git merge feature-shoppingcard`
+
+3. Je pushed de merge. (je hoeft geen git add . en git commit te gebruiken, wanneer je je branches merges maakt git daar automatisch een commit message van.)\
+`git push origin dev`
+
+Tada! 🎉  je bent nu de koning(in) in het gebruiken van branches.
 ## Code conventions
 
-## Eslint
+### Eslint
 
 ## Pair programming
+
+### Live share
 
 ## Gebruikte bronnen
 [http://kdiff3.sourceforge.net/](http://kdiff3.sourceforge.net/)\
