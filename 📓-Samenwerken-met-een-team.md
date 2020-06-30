@@ -74,12 +74,29 @@ Dit is misschien de eerste keer een beetje verwarrend, maar als je dit eenmaal o
 
 ## Branches
 
+Een goede manier om samen te werken is doormiddel van branches.
+Het is bijna nooit een goed idee om met z'n alle in de master branch te werken. 
+In de ideale wereld heb je:
+Een master branch: voor stable releases
+Dev Branch: hier komt iedereens werk samen
+Feature branch: Als jij voor je team aan een functionaliteit gaat werken, al is het alleen al voor styling dan is het slim om een eigen branch te maken.
+
+![branchen](https://jlord.us/git-it/assets/imgs/branches.png)
+
+Door in branches te maken voorkom je dat je niks hebt om te laten zien als iets kapot is.
+Voorkom je dat problemen onvindbaar worden omdat iedereen door elkaar werkt.
+
+### hoe doe je dit?
+
+
 ## Code conventions
 
 ## Eslint
 
 ## Pair programming
 
-## Gebruikte bronnen\
+## Gebruikte bronnen
 [http://kdiff3.sourceforge.net/](http://kdiff3.sourceforge.net/)\
-[https://stackoverflow.com/questions/33308482/git-how-configure-kdiff3-as-merge-tool-and-diff-tool](https://stackoverflow.com/questions/33308482/git-how-configure-kdiff3-as-merge-tool-and-diff-tool)
+[https://stackoverflow.com/questions/33308482/git-how-configure-kdiff3-as-merge-tool-and-diff-tool](https://stackoverflow.com/questions/33308482/git-how-configure-kdiff3-as-merge-tool-and-diff-tool)\
+[https://guides.github.com/introduction/flow/](https://guides.github.com/introduction/flow/)
+
