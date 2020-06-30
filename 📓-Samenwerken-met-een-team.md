@@ -88,6 +88,29 @@ Voorkom je dat problemen onvindbaar worden omdat iedereen door elkaar werkt.
 
 ### hoe doe je dit?
 
+Om een branch te maken gebruik je de command
+`git checkout -b <NAAM VAN JE BRANCH>`\
+je word gelijk in je nieuwe branch gestopt.
+
+Nu kan je groepje nog niet meteen bij je branch.
+Dus je moet je branch nog pushen
+
+```git
+git add .
+git commit -m "Just made an awesome new branch"
+git push origin <NAAM VAN NIEWE BRANCH>
+```
+En boem nu staat je nieuwe branch online.
+
+Als je de branch van je team mate binnen wilt halen doe ik altijd het volgende.
+
+Ik begin met `git fetch`
+Dan krijg ik de naam te zien van de nieuwe branch.
+vervolgends doe ik\
+`git checkout -b <de naam van je teammates branch>`\
+om een nieuwe branch aan te maken (deze hebben nog niet het werk van je teammate)
+en vervolgens doe ik `git pull` om het werk van me teammate binnen te halen.
+
 
 ## Code conventions
 
@@ -98,5 +121,6 @@ Voorkom je dat problemen onvindbaar worden omdat iedereen door elkaar werkt.
 ## Gebruikte bronnen
 [http://kdiff3.sourceforge.net/](http://kdiff3.sourceforge.net/)\
 [https://stackoverflow.com/questions/33308482/git-how-configure-kdiff3-as-merge-tool-and-diff-tool](https://stackoverflow.com/questions/33308482/git-how-configure-kdiff3-as-merge-tool-and-diff-tool)\
-[https://guides.github.com/introduction/flow/](https://guides.github.com/introduction/flow/)
+[https://guides.github.com/introduction/flow/](https://guides.github.com/introduction/flow/)\
+[http://jlord.us/git-it/challenges/branches_arent_just_for_birds.html](http://jlord.us/git-it/challenges/branches_arent_just_for_birds.html)
 
