@@ -6,7 +6,7 @@ Kortom dit word de ultieme guide voor samenwerken.
 
 ## Mergetools
 Merge conflicts hoeven helemaal niet zo eng te zijn als ze klinken. 
-Een merge conflict onstaat meestal wanneer mensen in dezelfde bestanden werken. 
+Een merge conflict ontstaat meestal wanneer mensen in dezelfde bestanden werken. 
 
 Dus hoe kan je ze makkelijk oplossen? 
 Merge tools.
@@ -124,16 +124,100 @@ Wanneer je klaar bent met het werken van je feature dan kan je je werk met de vo
 
 Tada! 🎉  je bent nu de koning(in) in het gebruiken van branches.
 ## Code conventions
+Elke programmeur schrijft anders. Dat is niet zo erg, maar als je samenwerkt kant dit best verwarrend zijn.
+Daarom maken programmeurs samen afspraken wat een gewenste schrijft style is.
+Zoiets noemen we code conventions.
+
+Elke taal heeft net andere conventions. En om eerlijk te zijn is er niet een goed of fout in dit onderwerp, zolang je met je team op dezelfde lijn zit. 
+
+Afspraken kunnen gaan over tabs vs whitespaces.
+betekenis volle comments.
+Variabel namen.
+functie namen.
+camelcase vs pascalcase.
+operators.
+de gebruik van ++.
+
+Ik zou zeker aanraden om naar [dit](https://www.crockford.com/code.html) artikel te kijken. 
+Dit is hoe afspraken eruit zouden kunnen zien.
 
 ### Eslint
+Het is super gemakkelijk om uitzonderingen te maken met dit soort convensies. Daarom raadt ik [Eslint](https://eslint.org/) aan.
+Met Eslint kan je de regels die met je groepje maakt in een configuratie bestand zetten.
+Je kan er dan voor zorgen dat mensen die zich niet aan de regels houden een warning krijgen of zelfs een error. Waardoor ze niet meer verder komen.
+
+Als je eslint in de cli hebt geinstalleerd kan je zien of je code voldoet door.\
+`eslint <bestand>`\
+Eslint geeft dan of er problemen zijn en hoe je deze het beste op kan lossen.
+
+Sommige code editors hebben de mogelijkheid om een eslint plugin te installeren.
+Dit raadt ik aan, zodat je tijdens ontwikkeling al foutmeldingen vermeldt krijgt.
+[VS code eslint plugin](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint)
 
 ## Pair programming
+Pair programming is precies zoals het klinkt.
+Je gaat samen achter een computer werken.
+Dit klinkt misschien minder efficient, maar dit is niet altijd helemaal waar.
+
+Pair programming brengt veel voordelen met zich mee.
+* Het is leuk
+* Je weet allebei hoe de functionaliteit gebouwd is. 
+* 2 hoofden zijn beter dan 1.
+* Je denkt vanuit verschillende perspectieven.
+* Er ontstaan minder fouten
+* Een goede manier van kennis overdragen.
+
+Dit is zeker het proberen waard als je een keertje vast loopt met z'n tweeen. 
+En zet vooral een lekker achtergrond muziek je op.
+
+Omdat de een aan het werk is betekend niet dat de ander niks moet gaan lopen doen.
+De ander die meekijkt kan *meehelpen* met googlen, of problemen uit te schetsen.
+
+Met de pandemie is het een stuk lastiger om samen te live coden, dus hier wat aanraders.
+
+### Team viewer.
+Met team viewer kan je tijdelijk op elkaar computer inbreken.
+Je kan dan meekijken wat de ander doet en zelfs de muis en toetsenbord van de ander overnemen.
+
+### Discord.
+Ik ben zelf niet een grootte fan van discord, maar mijn klasgenoten wel.
+Op discord kan je je scherm delen en kunnen meer dan 1 persoon met je mee kijken.
+overnemen van je muis en toetsenbord gaat hier helaas niet.
 
 ### Live share
+Wel eens google documenten gebruikt?
+[Live share](https://visualstudio.microsoft.com/services/live-share/) van microsoft lijkt hier heel erg op.
+Je kan gebruikers uitnodigen om in jou code editor samen te werken, en je kan zelfs je terminal delen met andere gebruikers.
+Je kan zelfs zien wie aan welke regel zit te werken.
+
+## Honorable mentions.
+
+### Git lens
+in vs code heb je een plugin genaamd [git lens](https://marketplace.visualstudio.com/items?itemName=eamodio.gitlens). Je kan zien wie welk stukje code heeft geschreven en wanneer dat was.
+super handig als je wilt weten wie jou code gesloopt heeft.
+
+### Github
+Werk je met je groepje op Github?
+Houdt dan al je werk bij elkaar.
+IPV dat je een trello board of Jira board aanmaakt. Overweeg om gebruik te maken van Github projects. 
+
+### Plugins
+Als jij of je teamgenoten gebruik maken van handige plugins die invloed hebben op je workflow, deel die dan met elkaar.
+Stel je maakt gebruik van een TODO plugin is het misschien handig als jou teamgenoot hier ook gebruik van kan maken.
+
+# Conlusie
+Al met al van al de punten die ik hier benoemd heb geloof ik er oprecht in dat als je dit beheerst dat je een fijn persoon zal zijn om mee samen te werken. Een goede samenwerking kan ervoor zorgen dat je hele vette projecten kan opbouwen en kan een hoop tijd besparen tijdens de samenwerking.
+
+Als er nog handige tools of methodes zijn die hier zeker bij horen dan hoor ik het graag en zou ik het super tof vinden als je hier een issue van kan maken.
+
 
 ## Gebruikte bronnen
 [http://kdiff3.sourceforge.net/](http://kdiff3.sourceforge.net/)\
 [https://stackoverflow.com/questions/33308482/git-how-configure-kdiff3-as-merge-tool-and-diff-tool](https://stackoverflow.com/questions/33308482/git-how-configure-kdiff3-as-merge-tool-and-diff-tool)\
 [https://guides.github.com/introduction/flow/](https://guides.github.com/introduction/flow/)\
-[http://jlord.us/git-it/challenges/branches_arent_just_for_birds.html](http://jlord.us/git-it/challenges/branches_arent_just_for_birds.html)
-
+[http://jlord.us/git-it/challenges/branches_arent_just_for_birds.html](http://jlord.us/git-it/challenges/branches_arent_just_for_birds.html)\
+[https://www.crockford.com/code.html](https://www.crockford.com/code.html)\
+[https://eslint.org/](https://eslint.org/)\
+[https://stackify.com/pair-programming-advantages/](https://stackify.com/pair-programming-advantages/)\
+[Live share](https://visualstudio.microsoft.com/services/live-share/)
+[git lens](https://marketplace.visualstudio.com/items?itemName=eamodio.gitlens)
