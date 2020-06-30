@@ -208,7 +208,7 @@ Stel je maakt gebruik van een TODO plugin is het misschien handig als jou teamge
 # Conlusie
 Al met al van al de punten die ik hier benoemd heb geloof ik er oprecht in dat als je dit beheerst dat je een fijn persoon zal zijn om mee samen te werken. Een goede samenwerking kan ervoor zorgen dat je hele vette projecten kan opbouwen en kan een hoop tijd besparen tijdens de samenwerking.
 
-Als er nog handige tools of methodes zijn die hier zeker bij horen dan hoor ik het graag en zou ik het super tof vinden als je hier een issue van kan maken.
+Als er nog handige tools of methodes zijn die hier zeker bij horen dan hoor ik het graag en zou ik het super tof vinden als je [hier](https://github.com/Ramon96/weekly-nerd-1920/issues) een issue van kan maken.
 
 
 ## Gebruikte bronnen
