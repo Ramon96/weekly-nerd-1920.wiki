@@ -58,7 +58,7 @@ app.listen(5000, () => console.log('Server is running...'));
 Als we nu naar de `/graphql` route gaan in onze browser dan krijgen we de graphiql interface te zien waar we in kunnen spelen.
 We kunnen nu in deze playground onze Hello world message ophalen.
 
-Door in het linker veld\
+Door in het linker veld
 ```graphql
 query{
   message
