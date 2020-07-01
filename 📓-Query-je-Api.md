@@ -3,5 +3,24 @@ Je bent een toffe applicatie aan het maken, en je maakt gebruik van een rest api
 Dit betekend dat er erg veel endpoints zijn.
 
 Daar hebben ze iets tofs voor gemaakt namelijk [GraphQL](https://graphql.org/).
-Ik wilde me hier in verdiepen tijdens mijn laatste project, maar ik was er niet helemaal aan toegekomen, dus ik zie me kans schoon tijdens de weekly nerd.
+In plaats van dat je 10 calls moet maken om de informatie van al je endpoints te krijgen, kan je dat met graphql in 1 call doen.
 
+Ik wilde me hier in verdiepen tijdens mijn laatste project, maar ik was er niet helemaal aan toegekomen.
+Dus ik zie me kans schoon tijdens de weekly nerd.
+
+## De installatie
+
+Ik begin met het opzetten met een hele basis express server.
+
+### Dependencie's
+* express
+* express-graphql
+* graphql
+* nodemon
+
+**server.js**
+```javascript
+const express = require("express");
+const app = express();
+app.listen(5000, () => console.log('Server is running...'));
+```
