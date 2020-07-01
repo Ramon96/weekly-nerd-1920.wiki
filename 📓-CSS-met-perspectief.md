@@ -1,4 +1,4 @@
-Tijdens de workshop van Sanne liet hij hoe je met perspectief diepte kon krijgen. 
+Tijdens de workshop van Sanne liet hij zien hoe je met perspectief diepte kon krijgen. 
 Hij zei dat hij er niet al te diep op in ging, dus.... Dan kan ik er lekker onderzoek naar doen :)
 
 ## De Kubus
@@ -25,7 +25,7 @@ Dus daar begin ik mee in html.
 
 ```
 
-Hier kon ik het al niet meer zelf uit me hoofd dus ben ik wat bronnen gaan raadplegen. 
+Hier kon ik het al niet meer zelf uit m'n hoofd dus ben ik wat bronnen gaan raadplegen. 
 Ik vond een geweldig voorbeeldje van een kubus die ik probeer te bouwen. 
 
 [Cube](https://3dtransforms.desandro.com/cube)
@@ -72,25 +72,25 @@ Wat ik hier uit heb gehaald is dat ik me nu bezig moet houden met het opbouwen v
 }
 ```
 
-Nu zet onze kubus er zo uit:
+Nu ziet onze kubus er zo uit:
 
 ![begin kubus](https://github.com/Ramon96/weekly-nerd-1920/blob/master/docs/img/beginning%20cube.png?raw=true)
 
 Het lijkt net alsof er nog niks is gebeurd..
 Dit komt omdat de zijkanten zo recht staan dat ze haast onzichtbaar zijn.
-maar als we de hoeken een diepte geven met translatez(100px), dan krijgen we al diepte te zien.
+Zodra we de hoeken een diepte geven met translatez(100px), krijgen we al diepte te zien.
 
 ![kubus met translateZ](https://github.com/Ramon96/weekly-nerd-1920/blob/master/docs/img/cube%20with%20translatez.png?raw=true)
 
-Nu lijkt het me een goeie om eens met de waardes te spelen om te zien wat er gebeurd.
-Ik merk dat als het waarde van de perspectief hoger zet, dat de kubus minder diep lijkt.
-Als ik de waarde lager zeg, dan lijkt de kubus veel dieper te worden.
+Nu lijkt het me een goed idee om eens met de waardes te spelen om te zien wat er gebeurd.
+Ik merk dat als ik de waarde van het perspectief hoger zet, de kubus minder diep lijkt.
+Als ik de waarde lager zet, dan lijkt de kubus veel dieper te worden.
 
 ![minder perspectief](https://github.com/Ramon96/weekly-nerd-1920/blob/master/docs/img/less%20perspective.png?raw=true)
 ![meer perspectief](https://github.com/Ramon96/weekly-nerd-1920/blob/master/docs/img/more%20perspective.png?raw=true)
 
 Ook de diepte moet kloppen.
-Zet ik de waardes te hoog, dan vertrekken mijn zijkanten, zet ik ze te laag dan schuift alles in elkaar.
+Zet ik de waardes te hoog, dan vertrekken mijn zijkanten. Zet ik ze te laag, dan schuift alles in elkaar.
 
 ![meer translateZ](https://github.com/Ramon96/weekly-nerd-1920/blob/master/docs/img/more%20translatez.png?raw=true)
 ![minder translateZ](https://github.com/Ramon96/weekly-nerd-1920/blob/master/docs/img/less%20translatez.png?raw=true)
@@ -110,7 +110,7 @@ Eerst definieer ik in de css hoe de kubus gedraaid moet zijn als die kant actief
 .cube.show-bottom { transform: translateZ(-100px) rotateX(  90deg); }
 ```
 
-Vervolgens hebben we knoppen nodig waar we op kunnen drukken
+Vervolgens hebben we knoppen nodig waar we op kunnen drukken.
 ```html
 <form class='buttons'>
   <input type="radio" name="rotate" value="front" checked> 1
@@ -125,7 +125,7 @@ Vervolgens hebben we knoppen nodig waar we op kunnen drukken
 ook willen we een transform transition op de kubus zetten, zodat hij smooth animeert.
 
 In de javascript doen we eigenlijk niet heel erg veel.
-We kijken welke kant er `checked` is (standaard 1) en voegen aan de kubus de class. show-`value van de selected radio button`
+We kijken welke kant er `checked` is (standaard 1) en voegen aan de kubus de class. show-`value van de selected radio button` toe.
 
 ```javascript
 var cube = document.querySelector('.cube');
@@ -150,15 +150,15 @@ radioGroup.addEventListener( 'change', changeSide );
 ```
 
 ## De carousel van Sanne
-Toevallig heeft de man die het voorbeeldje hierboven heeft geschreven ook een uitleg over de carousel van Sanne (Hier word ik heel blij van, hoe goed Sanne ook zijn best gedaan had om zijn process uit te leggen was het mij nog niet helemaal duidelijk, al doende leert men).
+Toevallig heeft de man die het voorbeeldje hierboven heeft geschreven ook een uitleg over de carousel van Sanne. (Hier word ik heel blij van; hoe goed Sanne ook zijn best gedaan had om zijn proces uit te leggen, was het mij nog niet helemaal duidelijk. Al doende leert men).
 
-Ik moet Sanne credit geven hoe hij zoveel mogelijk controle probeert te hebben over zijn werk.
-Sanne die zet graag zoveel mogelijk waardes in variabelen, zodat hij met deze waardes kan spelen. Super slim, vooral als je met CSS aan het klooien bent.
+Ik moet Sanne credit geven voor hoe hij zoveel mogelijk controle probeert te hebben over zijn werk.
+Sanne zet graag zoveel mogelijk waardes in variabelen, zodat hij met deze waardes kan spelen. Super slim, vooral als je met CSS aan het klooien bent.
 
 Goed, voor de carousel heb ik het volgende voorbeeld gebruikt.
 [Carousel](https://3dtransforms.desandro.com/carousel)
 
-We beginnen weer met wat html
+We beginnen weer met wat html.
 De html moet het volgende bevatten:
 * point of view 
 * Carousel container
@@ -177,8 +177,7 @@ De html moet het volgende bevatten:
 
 Done.
 
-Het volgende wat ik wil doen is net als de kubus een perspectief opzetten. 
-En de cellen stylen.
+Het volgende wat ik wil doen is net als de kubus een perspectief opzetten en de cellen stylen.
 
 ```css
 .pov{
@@ -240,7 +239,7 @@ Elke cel moet dus met 90 graden gedraaid worden.
 }
 ```
 
-Omdat een carousel rond moet zijn, moeten we uitrekenen wat de afstand zou zijn van elke cel naar het midden punt.
+Omdat een carousel rond moet zijn, moeten we uitrekenen wat de afstand zou zijn van elke cel naar het middenpunt.
 Daar kunnen we tanges voor gebruiken.
 
 ![wat we moeten bereken](https://3dtransforms.desandro.com/img/diagram.png)
@@ -262,7 +261,7 @@ Ik heb 2 knoppen toegevoegd
 <button class="next">Next</button>
 ```
 
-in de javascript heb ik een event listener toegevoegd die luistert naar deze knoppen en houdt ik bij welke cel er actief is.
+in de javascript heb ik een eventlistener toegevoegd die luistert naar deze knoppen en houdt ik bij welke cel er actief is.
 
 ```javascript
 document.querySelector('.prev').addEventListener('click', function(){
@@ -276,7 +275,7 @@ document.querySelector('.next').addEventListener('click', function(){
 })
 ```
 
-De functie die de carousel laat draaien, doet het zelfde als we al in de css doen
+De functie die de carousel laat draaien, doet hetzelfde als we al in de css doen.
 Hij berekend hoe de cellen gedraaid moeten zijn, en berekend de radius. vervolgens draait hij de carousel op basis van de waardes.
 
 ```javascript
@@ -292,11 +291,11 @@ function rotateCarousel(){
 ```
 
 De laatste stap is om de gebruiker de mogelijkheid te geven om extra cellen toe te voegen.
-ik heb van degrees, numberOfCells en radius een global variabel gemaakt (dit is niet best practise)
+ik heb van degrees, numberOfCells en radius een global variabel gemaakt (dit is niet best practise).
 
 Ik heb een nieuwe functie genaamde changeCells. 
-Deze functie kijkt hoevel cellen er zijn en wat momenteel de waarde is van de slider.
-De functie gaat vervolgends de graden, radius en de zichtbaarheid van de cellen weergeven.
+Deze functie kijkt hoeveel cellen er zijn en wat momenteel de waarde is van de slider.
+De functie gaat vervolgens de graden, radius en de zichtbaarheid van de cellen weergeven.
 
 ```javascript
 let selectedCell = 0;
@@ -355,7 +354,7 @@ changeCells();
 
 Bekijk de [codepen](https://codepen.io/ramon96/pen/yLezzZK) om het eindresultaat te zien!
 Speel met de perspective waarde om werkelijk te zien wat het nou precies doet.
-Ik heb onwijs veel geleerd en het was me een leuk avondtuur.
+Ik heb onwijs veel geleerd en het was me een leuk avontuur.
 
 Behulpzame bronnen:
 
