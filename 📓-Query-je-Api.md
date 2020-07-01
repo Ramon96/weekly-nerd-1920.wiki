@@ -138,7 +138,110 @@ query{
 Top! nu kunnen we dit ophalen.
 
 ## Fetchen van de data.
+De data ophalen is heel simpel.
 
+Ik heb voor nu een nieuwe route aangemaakt met een paramater.
+Daarin fetch ik naar de graphql route die ik eerder heb aangemaakt en handle ik de response af.
+
+```javascript
+app.get('/route/:category', async function(req, res, next){
+    const joke = await fetch(`http://localhost:5000/graphql`,{
+        method: 'POST',
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+            query: `
+            query{
+                getJoke(category:"${req.params.category}") {
+                  id,
+                  category,
+                  setup,
+                  delivery
+                }
+              }`
+        })
+    })
+    const handleJoke = await joke.json()
+    res.send(handleJoke )
+})
+```
+
+En dit is wat we terug krijgen als we `http://localhost:5000/route/programming` bezoeken:
+```json
+{
+  "data": {
+    "getJoke": {
+      "id": 16,
+      "category": "Programming",
+      "setup": "Why did the programmer quit his job?",
+      "delivery": "Because He didn't get arrays."
+    }
+  }
+}
+```
+
+Dit is hoe de volledige code eruit ziet:
+```javascript
+const express = require("express");
+const app = express();
+const expressGraphQL = require("express-graphql");
+const { buildSchema } = require('graphql');
+const fetch = require('node-fetch');
+
+const schema = buildSchema(`
+  type Query {
+    hello(name: String): String!
+    getJoke(category: String!): Joke
+  }
+
+  type Joke {
+    category: String,
+    type: String,
+    setup: String,
+    delivery: String,
+    id: Int,  
+  }
+`);
+
+const root = {
+    hello: (_, { name }) => `Hello ${name || "World"}`,
+    getJoke: async ({ category }) => {
+      const response = await fetch(`https://sv443.net/jokeapi/v2/joke/${category}`);
+      const handleRespons = await response.json()
+      return handleRespons;
+    }
+}
+
+
+app.use('/graphql', expressGraphQL({
+    schema: schema,
+    rootValue: root,
+    graphiql: true
+}))
+
+app.get('/route/:category', async function(req, res, next){
+    const joke = await fetch(`http://localhost:5000/graphql`,{
+        method: 'POST',
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+            query: `
+            query{
+                getJoke(category:"${req.params.category}") {
+                  id,
+                  category,
+                  setup,
+                  delivery
+                }
+              }`
+        })
+    })
+    const handleJoke = await joke.json()
+    res.send(handleJoke )
+})
+
+app.listen(5000, () => console.log('Server is running...'));
+```
+
+Ik ben blij dat ik dit gedaan heb. Ik heb aan het einde iets nieuws geleerd wat super vet is 💪 .
 
 ### Gebruikte bronnen
 [https://www.youtube.com/watch?v=ZQL7tL2S0oQ](https://www.youtube.com/watch?v=ZQL7tL2S0oQ)\
@@ -146,3 +249,4 @@ Top! nu kunnen we dit ophalen.
 [https://www.youtube.com/watch?v=RDQyAcvmbpM](https://www.youtube.com/watch?v=RDQyAcvmbpM)\
 [https://graphql.org/graphql-js/passing-arguments/](https://graphql.org/graphql-js/passing-arguments/)\
 [https://sv443.net/jokeapi/v2/#try-it](https://sv443.net/jokeapi/v2/#try-it)
+[https://www.youtube.com/watch?v=0ZJI4cBS4JM](https://www.youtube.com/watch?v=0ZJI4cBS4JM)
