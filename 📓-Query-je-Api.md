@@ -248,5 +248,5 @@ Ik ben blij dat ik dit gedaan heb. Ik heb aan het einde iets nieuws geleerd wat 
 [https://graphql.org/learn/](https://graphql.org/learn/)\
 [https://www.youtube.com/watch?v=RDQyAcvmbpM](https://www.youtube.com/watch?v=RDQyAcvmbpM)\
 [https://graphql.org/graphql-js/passing-arguments/](https://graphql.org/graphql-js/passing-arguments/)\
-[https://sv443.net/jokeapi/v2/#try-it](https://sv443.net/jokeapi/v2/#try-it)
+[https://sv443.net/jokeapi/v2/#try-it](https://sv443.net/jokeapi/v2/#try-it)\
 [https://www.youtube.com/watch?v=0ZJI4cBS4JM](https://www.youtube.com/watch?v=0ZJI4cBS4JM)
