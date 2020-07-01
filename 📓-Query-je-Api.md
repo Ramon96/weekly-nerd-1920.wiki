@@ -65,3 +65,84 @@ query{
 }
 ```
 in te typen
+
+## Api toevoegen
+Ik heb ervoor gekozen om een simpele joke Api toe te voegen.
+ik ben in de volgende stap tegen wat obstacles aangelopen maar het is toch gelukt.
+
+Wat heb ik gedaan.
+1. buildschema ingeladen.
+`const { buildSchema } = require('graphql');`
+
+2. een nieuwe schemagemaakt voor onze api
+```javascript
+const schema = buildSchema(`
+  type Query {
+    hello(name: String): String!
+    getJoke(category: String!): Joke
+  }
+
+  type Joke {
+    category: String,
+    type: String,
+    setup: String,
+    delivery: String,
+    id: Int,  
+  }
+`);
+```
+
+je ziet in de query een getJoke functie staan.
+de category kunnen verschillende endpoints zijn.
+
+vervolgens resolve ik de getJoke met het volgende object
+```javascript
+const root = {
+    hello: (_, { name }) => `Hello ${name || "World"}`,
+    getJoke: async ({ category }) => {
+      const response = await fetch(`https://sv443.net/jokeapi/v2/joke/${category}`);
+      const handleRespons = await response.json()
+      return handleRespons;
+    }
+}
+```
+
+Hiermee fetch ik de joke op basis van de eindpoint en handle ik de response af.
+
+**Query**
+```graphql
+query{
+  getJoke(category:"Any") {
+    id,
+    category,
+    setup,
+    delivery
+  }
+}
+```
+
+**Response**
+```graphql
+{
+  "data": {
+    "getJoke": {
+      "id": 181,
+      "category": "Miscellaneous",
+      "setup": "Why do Jewish women prefer circumcised men?",
+      "delivery": "Cause they won't take anything until it's atleast 10% off."
+    }
+  }
+}
+```
+
+Top! nu kunnen we dit ophalen.
+
+## Fetchen van de data.
+
+
+### Gebruikte bronnen
+[https://www.youtube.com/watch?v=ZQL7tL2S0oQ](https://www.youtube.com/watch?v=ZQL7tL2S0oQ)\
+[https://graphql.org/learn/](https://graphql.org/learn/)\
+[https://www.youtube.com/watch?v=RDQyAcvmbpM](https://www.youtube.com/watch?v=RDQyAcvmbpM)\
+[https://graphql.org/graphql-js/passing-arguments/](https://graphql.org/graphql-js/passing-arguments/)\
+[https://sv443.net/jokeapi/v2/#try-it](https://sv443.net/jokeapi/v2/#try-it)
