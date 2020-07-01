@@ -1,8 +1,7 @@
-Misschien herken je jezelf hier een beetje in.
-Je bent een toffe applicatie aan het maken, en je maakt gebruik van een rest api.
-Dit betekend dat er erg veel endpoints zijn.
+Misschien herken je jezelf hier een beetje in; Je bent een toffe applicatie aan het maken, en je maakt gebruik van een rest api.
+Dit betekent dat er erg veel endpoints zijn.
 
-Daar hebben ze iets tofs voor gemaakt namelijk [GraphQL](https://graphql.org/).
+Daar hebben ze iets tofs voor gemaakt, namelijk: [GraphQL](https://graphql.org/).
 In plaats van dat je 10 calls moet maken om de informatie van al je endpoints te krijgen, kan je dat met graphql in 1 call doen.
 
 Ik wilde me hier in verdiepen tijdens mijn laatste project, maar ik was er niet helemaal aan toegekomen.
@@ -25,7 +24,7 @@ const app = express();
 app.listen(5000, () => console.log('Server is running...'));
 ```
 
-Vervolgens laadt ik GraphQL in en maak in een schema aan die Graphql nodig heeft.
+Vervolgens laadt ik GraphQL in en maak een schema aan die Graphql nodig heeft.
 ```javascript
 const express = require("express");
 const expressGraphQL = require("express-graphql");
@@ -58,23 +57,23 @@ app.listen(5000, () => console.log('Server is running...'));
 Als we nu naar de `/graphql` route gaan in onze browser dan krijgen we de graphiql interface te zien waar we in kunnen spelen.
 We kunnen nu in deze playground onze Hello world message ophalen.
 
-Door in het linker veld
+Door in het linkerveld
 ```graphql
 query{
   message
 }
 ```
-in te typen
+in te typen.
 
 ## Api toevoegen
 Ik heb ervoor gekozen om een simpele joke Api toe te voegen.
 ik ben in de volgende stap tegen wat obstacles aangelopen maar het is toch gelukt.
 
-Wat heb ik gedaan.
+Wat heb ik gedaan:
 1. buildschema ingeladen.
 `const { buildSchema } = require('graphql');`
 
-2. een nieuwe schemagemaakt voor onze api
+2. een nieuwe schema gemaakt voor onze api.
 ```javascript
 const schema = buildSchema(`
   type Query {
@@ -95,7 +94,7 @@ const schema = buildSchema(`
 je ziet in de query een getJoke functie staan.
 de category kunnen verschillende endpoints zijn.
 
-vervolgens resolve ik de getJoke met het volgende object
+vervolgens resolve ik de getJoke met het volgende object:
 ```javascript
 const root = {
     hello: (_, { name }) => `Hello ${name || "World"}`,
